@@ -1,1 +1,131 @@
 <!DOCTYPE html>  </html>.
+</section>
+</main>
+<script>
+let xp=0,level=1;
+function register(){
+ const name=document.getElementById("playerName").value.trim();
+ if(!name){alert("Enter your player name");return;}
+ localStorage.setItem("arisePlayer",name);
+ document.getElementById("registration").style.display="none";
+ document.getElementById("dashboard").style.display="block";
+ document.getElementById("welcome").textContent=name;
+}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+function addXP(amount){
+ xp+=amount;
+ if(xp>=100){level++;xp-=100;}
+ document.getElementById("level").textContent=level;
+ document.getElementById("level2").textContent=level;
+ document.getElementById("xp").textContent=xp;
+ document.getElementById("xp2").textContent=xp;
+ document.getElementById("progress").style.width=xp+"%";
+}
+const saved=localStorage.getItem("arisePlayer");
+if(saved){
+ document.getElementById("registration").style.display="none";
+ document.getElementById("dashboard").style.display="block";
+ document.getElementById("welcome").textContent=saved;
+}
+</script>
+</body>
+</html>
+<section id="dashboard" style="display:none">
+<div class="panel">
+<h2>HUNTER STATUS</h2>
+<h3 id="welcome">PLAYER</h3>
+<div class="stat">LEVEL <b id="level">1</b></div>
+<div class="stat">XP <b id="xp">0</b></div>
+<div class="stat">RANK <b id="rank">E</b></div>
+<p>XP PROGRESS</p>
+<div class="bar"><div class="fill" id="progress"></div></div>
+</div>
+<nav>
+<button onclick="showPage('status')">STATUS</button>
+<button onclick="showPage('quests')">QUESTS</button>
+<button onclick="showPage('training')">TRAINING</button>
+<button onclick="showPage('diet')">DIET</button>
+<button onclick="showPage('gates')">GATES</button>
+<button onclick="showPage('tutor')">AI TUTOR</button>
+</nav>
+<div id="status" class="page active panel">
+<h2>PLAYER STATUS</h2>
+<p>Your hunter journey starts here.</p>
+<p>Level: <span id="level2">1</span></p>
+<p>Experience: <span id="xp2">0</span> XP</p>
+<button onclick="addXP(10)">CLAIM 10 XP</button>
+</div>
+<div id="quests" class="page panel">
+<h2>DAILY QUESTS</h2>
+<p><input type="checkbox"> Wake up on time</p>
+<p><input type="checkbox"> Complete exercise</p>
+<p><input type="checkbox"> Drink enough water</p>
+<p><input type="checkbox"> Study and learn</p>
+<p><input type="checkbox"> Sleep on time</p>
+</div>
+<div id="training" class="page panel">
+<h2>TRAINING GROUND</h2>
+<p>Strength training</p>
+<p>Core training</p>
+<p>Endurance training</p>
+<p>Stretching and recovery</p>
+</div>
+<div id="diet" class="page panel">
+<h2>DAILY DIET PLAN</h2>
+<p>Breakfast: Healthy balanced meal</p>
+<p>Lunch: Rice/roti, vegetables and protein</p>
+<p>Evening: Fruit or healthy snack</p>
+<p>Dinner: Balanced light meal</p>
+<p>Water: Drink regularly throughout the day.</p>
+</div>
+<div id="gates" class="page panel">
+<h2>GATE SYSTEM</h2>
+<p>Gate exploration is a future feature.</p>
+<p>Complete real-world missions to earn XP.</p>
+</div>
+<div id="tutor" class="page panel">
+<h2>AI TUTOR</h2>
+<p>AI tutor connection is not active yet.</p>
+<p>Future feature: learning assistance for your tasks.</p>
+</div>
+</section>
+</main>
+<script>
+let xp=0,level=1;
+
+function register(){
+ const name=document.getElementById("playerName").value.trim();
+ if(!name){alert("Enter your player name");return;}
+ localStorage.setItem("arisePlayer",name);
+ document.getElementById("registration").style.display="none";
+ document.getElementById("dashboard").style.display="block";
+ document.getElementById("welcome").textContent=name;
+}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+
+function addXP(amount){
+ xp+=amount;
+ if(xp>=100){level++;xp-=100;}
+ document.getElementById("level").textContent=level;
+ document.getElementById("level2").textContent=level;
+ document.getElementById("xp").textContent=xp;
+ document.getElementById("xp2").textContent=xp;
+ document.getElementById("progress").style.width=xp+"%";
+}
+
+const saved=localStorage.getItem("arisePlayer");
+if(saved){
+ document.getElementById("registration").style.display="none";
+ document.getElementById("dashboard").style.display="block";
+ document.getElementById("welcome").textContent=saved;
+}
+</script>
+</body>
+</html>
