@@ -10,10 +10,25 @@ Welcome, Player. Register to activate your system.
   required
 />
 
-REGISTER PLAYER
-Enter player name
+<button type="button" onclick="registerPlayer()">
+  REGISTER PLAYER
+</button>
 
-REGISTER PLAYER
-Registration is stored on this browser.
+<p>Registration is stored on this browser.</p>
+
+<script>
+function registerPlayer() {
+  const name = document.getElementById("playerName").value.trim();
+
+  if (!name) {
+    alert("Enter your hunter name first!");
+    return;
+  }
+
+  localStorage.setItem("arisePlayerName", name);
+  alert("Welcome, Hunter " + name + "! ARISE registration successful!");
+}
+</script>
+     .
 </body>
 </html>
