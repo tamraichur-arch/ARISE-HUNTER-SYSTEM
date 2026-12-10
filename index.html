@@ -15,6 +15,26 @@ Welcome, Player. Register to activate your system.
 </button>
 
 <p>Registration is stored on this browser.</p>
+<div id="hunterStatus" style="display:none; background:#050b18; color:#00d9ff; padding:20px; border:2px solid #00d9ff; border-radius:12px; margin-top:20px;">
+
+  <h2>⚔ HUNTER STATUS ⚔</h2>
+  <h3 id="statusName">HUNTER</h3>
+
+  <p>LEVEL: 1</p>
+  <p>RANK: E</p>
+  <p>HP: 100 / 100</p>
+  <p>MP: 100 / 100</p>
+  <p>EXP: 0 / 100</p>
+
+  <hr>
+
+  <h3>HUNTER ATTRIBUTES</h3>
+  <p>STRENGTH: 10</p>
+  <p>AGILITY: 10</p>
+  <p>VITALITY: 10</p>
+  <p>INTELLIGENCE: 10</p>
+
+</div>
 
 <script>
 function registerPlayer() {
@@ -27,7 +47,8 @@ function registerPlayer() {
 
   localStorage.setItem("arisePlayerName", name);
   alert("Welcome, Hunter " + name + "! ARISE registration successful!");
-}
+}document.getElementById("statusName").textContent = name;
+document.getElementById("hunterStatus").style.display = "block";
 </script>
      
 </body>
