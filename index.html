@@ -1,55 +1,83 @@
-⚔ ARISE ⚔
-THE SOLO LEVELING SYSTEM
-PLAYER REGISTRATION
-Welcome, Player. Register to activate your system.
-<label for="playerName">Enter player name</label>
-<input
-  type="text"
-  id="playerName"
-  placeholder="Enter your hunter name"
-  required
-/>
-
-<button type="button" onclick="registerPlayer()">
-    REGISTER PLAYER
-</button>
-
-<p>Registration is stored on this browser.</p>
-<div id="hunterStatus" style="display:none; background:#050b18; color:#00d9ff; padding:20px; border:2px solid #00d9ff; border-radius:12px; margin-top:20px;">
-
-  <h2>⚔ HUNTER STATUS ⚔</h2>
-  <h3 id="statusName">HUNTER</h3>
-
-  <p>LEVEL: 1</p>
-  <p>RANK: E</p>
-  <p>HP: 100 / 100</p>
-  <p>MP: 100 / 100</p>
-  <p>EXP: 0 / 100</p>
-
-  <hr>
-
-  <h3>HUNTER ATTRIBUTES</h3>
-  <p>STRENGTH: 10</p>
-  <p>AGILITY: 10</p>
-  <p>VITALITY: 10</p>
-  <p>INTELLIGENCE: 10</p>
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>ARISE — Hunter System</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101f32;--line:#29415e;--blue:#39a7ff;--gold:#f4c45e;--muted:#a8b8ca}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#142b47,var(--bg) 55%);color:#eef6ff;font:15px system-ui, sans-serif}
+header{padding:24px 16px;text-align:center;border-bottom:1px solid var(--line)}h1{margin:0;color:var(--blue);letter-spacing:4px}header p{margin:6px;color:var(--muted)}
+main{max-width:850px;margin:auto;padding:16px}.panel{background:#101f32eF;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+h2{font-size:18px;margin:0 0 12px;color:var(--gold)}h3{font-size:15px;margin:8px 0}
+input,select,button{font:inherit;border-radius:9px;padding:11px;border:1px solid var(--line);background:#091728;color:#fff;max-width:100%}
+input{width:100%;margin:5px 0 10px}button{background:#1265a5;border:0;font-weight:700;cursor:pointer;margin:4px 3px 4px 0}button.secondary{background:#263b53}button.danger{background:#8d2936}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}nav button{flex:1;min-width:90px}.tab{display:none}.tab.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}.stat{background:#091728;border:1px solid var(--line);border-radius:10px;padding:11px}.stat b{display:block;font-size:20px;color:var(--blue)}
+.muted{color:var(--muted)}.bar{height:9px;background:#263b53;border-radius:20px;overflow:hidden;margin:7px 0}.bar span{display:block;height:100%;background:var(--blue);width:0}
+.item{padding:10px;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item button{float:right}
+.small{font-size:12px}.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>⚔ ARISE ⚔</h1><p>THE SOLO LEVELING SYSTEM · FUNCTIONAL BUILD 1</p></header>
+<main>
+<section id="register" class="panel">
+<h2>PLAYER REGISTRATION</h2><p>Register your Hunter profile on this device.</p>
+<label for="playerName">Hunter name</label><input id="playerName" maxlength="24" placeholder="Enter your hunter name">
+<button onclick="register()">REGISTER PLAYER</button><p class="muted small">Your progress is saved in this browser on this device. This is not cloud backup or secure account authentication.</p>
+</section>
+<section id="app" class="hidden">
+<div class="panel">
+<div class="grid">
+<div class="stat">HUNTER<b id="name">—</b></div><div class="stat">LEVEL<b id="level">1</b></div><div class="stat">RANK<b id="rank">E</b></div><div class="stat">ATTRIBUTE POINTS<b id="points">0</b></div>
 </div>
-
+<h3>HP <span id="hpText"></span></h3><div class="bar"><span id="hpBar"></span></div>
+<h3>MP <span id="mpText"></span></h3><div class="bar"><span id="mpBar"></span></div>
+<h3>EXPERIENCE <span id="xpText"></span></h3><div class="bar"><span id="xpBar"></span></div>
+</div>
+<nav>
+<button onclick="showTab('status')">Status</button><button onclick="showTab('quests')">Quests</button><button onclick="showTab('training')">Training</button><button onclick="showTab('studies')">Studies</button><button onclick="showTab('business')">Business</button><button onclick="showTab('history')">History</button>
+</nav>
+<section id="status" class="tab active panel"><h2>HUNTER ATTRIBUTES</h2><div id="attributes" class="grid"></div><p class="muted small">Spend available points to strengthen an attribute.</p></section>
+<section id="quests" class="tab panel"><h2>DAILY QUESTS</h2><div id="questList"></div></section>
+<section id="training" class="tab panel"><h2>TRAINING DEPARTMENT</h2><p class="muted">Log a completed session to earn experience and improve the matching attribute.</p><select id="trainingType"><option>Strength</option><option>Endurance</option><option>Agility</option><option>Stamina</option><option>Intelligence</option><option>Vitality</option></select><input id="trainingNote" placeholder="Training note (optional)"><button onclick="logTraining()">COMPLETE TRAINING</button></section>
+<section id="studies" class="tab panel"><h2>STUDIES DEPARTMENT</h2><input id="studyTask" placeholder="Add a study mission"><button onclick="addMission('study')">ADD MISSION</button><div id="studyList"></div></section>
+<section id="business" class="tab panel"><h2>BUSINESS DEPARTMENT</h2><input id="businessTask" placeholder="Add a business mission"><button onclick="addMission('business')">ADD MISSION</button><div id="businessList"></div></section>
+<section id="history" class="tab panel"><h2>HUNTER HISTORY</h2><div id="historyList"></div><button class="secondary" onclick="exportSave()">EXPORT SAVE</button><button class="danger" onclick="resetSave()">RESET ALL DATA</button></section>
+</section>
+</main>
 <script>
-function registerPlayer() {
-  const name = document.getElementById("playerName").value.trim();
-
-  if (!name) {
-    alert("Enter your hunter name first!");
-    return;
-  }
-
-  localStorage.setItem("arisePlayerName", name);
-  alert("Welcome, Hunter " + name + "! ARISE registration successful!");
-}document.getElementById("statusName").textContent = name;
-document.getElementById("hunterStatus").style.display = "block";
+const KEY='arise_hunter_v1';
+const fresh=()=>({name:'',level:1,xp:0,points:0,hp:100,mp:100,attrs:{Strength:10,Agility:10,Vitality:10,Intelligence:10,Endurance:10,Stamina:10},quests:{},missions:{study:[],business:[]},history:[]});
+let s;try{s=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){s=fresh()}
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(s));render()}
+function register(){let n=$('playerName').value.trim();if(!n)return alert('Enter your Hunter name.');s.name=n;save()}
+function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));$(id).classList.add('active')}
+function xpNeed(){return 100+(s.level-1)*25}
+function rank(){let l=s.level;return l>=110?'National Level':l>=90?'S':l>=70?'A':l>=50?'B':l>=30?'C':l>=15?'D':'E'}
+function gainXP(n,reason){s.xp+=n;s.history.unshift(`${new Date().toLocaleString()} — ${reason}: +${n} XP`);while(s.xp>=xpNeed()&&s.level<120){s.xp-=xpNeed();s.level++;s.points+=5;s.hp+=10;s.mp+=10;s.history.unshift(`LEVEL UP! You reached level ${s.level}. +5 attribute points.`)}if(s.level===120)s.xp=Math.min(s.xp,xpNeed()-1);save()}
+const daily=[['Hydration','Drink water mindfully',10],['Movement','Complete 10 minutes of movement',15],['Learning','Study for 20 minutes',20],['Planning','Plan your top 3 priorities',10],['Recovery','Take a proper recovery break',10]];
+function today(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function claimQuest(i){let key=today()+'-'+i;if(s.quests[key])return alert('Quest already claimed today.');s.quests[key]=true;gainXP(daily[i][2],daily[i][0]+' quest completed')}
+function spend(attr){if(s.points<1)return alert('No attribute points available.');s.points--;s.attrs[attr]++;save()}
+function render(){let registered=!!s.name;$('register').classList.toggle('hidden',registered);$('app').classList.toggle('hidden',!registered);if(!registered)return;
+$('name').textContent=s.name;$('level').textContent=s.level;$('rank').textContent=rank();$('points').textContent=s.points;
+$('hpText').textContent=`${s.hp}/${100+(s.level-1)*10}`;$('mpText').textContent=`${s.mp}/${100+(s.level-1)*10}`;$('xpText').textContent=`${s.xp}/${xpNeed()}`;
+$('hpBar').style.width='100%';$('mpBar').style.width='100%';$('xpBar').style.width=(s.xp/xpNeed()*100)+'%';
+$('attributes').innerHTML=Object.entries(s.attrs).map(([a,v])=>`<div class="stat">${a}<b>${v}</b><button onclick="spend('${a}')">+ Spend point</button></div>`).join('');
+$('questList').innerHTML=daily.map(([a,b,c],i)=>`<div class="item"><b>${a}</b> — ${b}<span class="muted"> · ${c} XP</span><button ${s.quests[today()+'-'+i]?'disabled':''} onclick="claimQuest(${i})">${s.quests[today()+'-'+i]?'DONE':'CLAIM'}</button></div>`).join('');
+renderMissions('study');renderMissions('business');$('historyList').innerHTML=s.history.slice(0,60).map(x=>`<div class="item">${escapeHTML(x)}</div>`).join('')||'<p class="muted">No activity yet.</p>';
+}
+function logTraining(){let a=$('trainingType').value,n=$('trainingNote').value.trim();s.attrs[a]++;gainXP(20,`${a} training${n?' — '+n:''}`);$('trainingNote').value=''}
+function addMission(type){let input=$(type==='study'?'studyTask':'businessTask'),v=input.value.trim();if(!v)return alert('Enter a mission first.');s.missions[type].push({text:v,done:false});input.value='';save()}
+function completeMission(type,i){if(s.missions[type][i].done)return;s.missions[type][i].done=true;gainXP(30,`${type} mission completed`)}
+function renderMissions(type){let id=type==='study'?'studyList':'businessList';$(id).innerHTML=s.missions[type].map((m,i)=>`<div class="item">${escapeHTML(m.text)} <button ${m.done?'disabled':''} onclick="completeMission('${type}',${i})">${m.done?'DONE':'COMPLETE · 30 XP'}</button></div>`).join('')||'<p class="muted">No missions added yet.</p>'}
+function escapeHTML(x){return x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportSave(){let blob=new Blob([JSON.stringify(s,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='arise-hunter-save.json';a.click();URL.revokeObjectURL(a.href)}
+function resetSave(){if(confirm('Permanently reset this browser save? Export first if you need a backup.')){s=fresh();localStorage.removeItem(KEY);render()}}
+render();
 </script>
-     
-</body>
-</html>
+</body></html>
